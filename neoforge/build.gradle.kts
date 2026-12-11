@@ -119,7 +119,7 @@ neoForge {
 dependencies {
     compileOnly(project(":common"))
     testCompileOnly(project(":common"))
-    implementation(libs.jade.neoforge)
+    compileOnly(libs.jade.neoforge) // TODO: Jade 26.4.1 fails to load with NeoForge 26.4.0.16 (CustomizeGuiOverlayEvent removed). Back to implementation when fixed.
     compileOnly("mcp.mobius.waila:wthit-api:neo-${libs.versions.wthit.get()}")
     /*runtimeOnly(
         group = "mcp.mobius.waila",
