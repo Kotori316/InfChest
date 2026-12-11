@@ -4,7 +4,7 @@ import com.kotori316.infchest.common.InfChest;
 import com.kotori316.infchest.common.blocks.BlockInfChest;
 import com.kotori316.infchest.common.guis.ContainerInfChest;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -85,7 +85,7 @@ public class TileInfChest extends BlockEntity implements HasInv, IRunUpdates, Me
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider provider) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider provider) {
         return saveWithFullMetadata(provider);
     }
 

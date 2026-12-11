@@ -27,10 +27,10 @@ public class ContainerInfChest extends AbstractContainerMenu {
 
         for (int h = 0; h < 3; ++h)
             for (int v = 0; v < 9; ++v)
-                addSlot(new Slot(playerInventory, 9 + h * 9 + v, 8 + oneBox * v, 84 + oneBox * h));
+                addSlot(new Slot(playerInventory, 9 + h * 9 + v, 8 + oneBox * v, 84 + oneBox * h, Slot.Section.INVENTORY));
 
         for (int v = 0; v < 9; ++v)
-            addSlot(new Slot(playerInventory, v, 8 + oneBox * v, 142));
+            addSlot(new Slot(playerInventory, v, 8 + oneBox * v, 142, Slot.Section.HOTBAR));
     }
 
     @Override
@@ -71,7 +71,7 @@ public class ContainerInfChest extends AbstractContainerMenu {
     private static class LimitSlot extends Slot {
 
         LimitSlot(Container inventoryIn, int index, int xPosition, int yPosition) {
-            super(inventoryIn, index, xPosition, yPosition);
+            super(inventoryIn, index, xPosition, yPosition, Slot.Section.CONTAINER);
         }
 
         @Override
