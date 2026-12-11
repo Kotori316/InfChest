@@ -17,6 +17,6 @@ config = "infchest.mixins.json"
 [[dependencies.infchest]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.3, )"
+versionRange = "[26.4.0.16-beta, )"
 ordering = "NONE"
 side = "BOTH"
