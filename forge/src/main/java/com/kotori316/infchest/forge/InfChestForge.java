@@ -12,6 +12,7 @@ import com.kotori316.infchest.forge.blocks.BlockInfChestForge;
 import com.kotori316.infchest.forge.packets.PacketHandler;
 import com.kotori316.infchest.forge.tiles.TileDequeForge;
 import com.kotori316.infchest.forge.tiles.TileInfChestForge;
+import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -20,12 +21,12 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.extensions.IForgeMenuType;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.listener.SubscribeEvent;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.RegisterEvent;
@@ -38,16 +39,11 @@ import static com.kotori316.infchest.common.InfChest.modID;
 public final class InfChestForge {
     public InfChestForge(FMLJavaModLoadingContext context) {
         FMLCommonSetupEvent.getBus(context.getModBusGroup()).addListener(this::preInit);
-        FMLClientSetupEvent.getBus(context.getModBusGroup()).addListener(this::clientInit);
         BuildCreativeModeTabContentsEvent.BUS.addListener(InfChestForge::creativeTab);
     }
 
     public void preInit(FMLCommonSetupEvent event) {
         PacketHandler.init();
-    }
-
-    public void clientInit(FMLClientSetupEvent event) {
-        MenuScreens.register(Register.INF_CHEST_CONTAINER_TYPE, GuiInfChest::new);
     }
 
     public static class Register implements InfChest.TypeAccessor {
@@ -121,6 +117,20 @@ public final class InfChestForge {
 
         public static void registerContainer(RegisterEvent.RegisterHelper<MenuType<?>> event) {
             event.register(Identifier.parse(TileInfChest.GUI_ID), Register.INF_CHEST_CONTAINER_TYPE);
+        }
+    }
+
+    @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+    public static class ClientEventHandlers {
+
+        @SubscribeEvent
+        public static void register(RegisterEvent event) {
+            event.register(ClientRegistries.MENU_SCREEN, ClientEventHandlers::registerMenuScreen);
+        }
+
+        public static void registerMenuScreen(RegisterEvent.RegisterHelper<MenuScreens.ScreenConstructor<?, ?>> event) {
+            MenuScreens.ScreenConstructor<ContainerInfChest, GuiInfChest> constructor = GuiInfChest::new;
+            event.register(Identifier.parse(TileInfChest.GUI_ID), constructor);
         }
     }
 

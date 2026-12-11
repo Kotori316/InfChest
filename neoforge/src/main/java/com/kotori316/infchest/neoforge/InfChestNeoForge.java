@@ -12,6 +12,8 @@ import com.kotori316.infchest.neoforge.blocks.BlockInfChestNeoForge;
 import com.kotori316.infchest.neoforge.integration.AE2InfChestIntegration;
 import com.kotori316.infchest.neoforge.packets.PacketHandler;
 import com.kotori316.infchest.neoforge.tiles.TileInfChestNeoForge;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.inventory.MenuType;
@@ -19,6 +21,7 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
@@ -28,7 +31,6 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
@@ -137,13 +139,22 @@ public final class InfChestNeoForge {
         }
 
         @SubscribeEvent
-        public static void registerMenu(RegisterMenuScreensEvent event) {
-            event.register(Register.INF_CHEST_CONTAINER_TYPE, GuiInfChest::new);
-        }
-
-        @SubscribeEvent
         public static void registerPacket(RegisterPayloadHandlersEvent event) {
             PacketHandler.init(event);
+        }
+    }
+
+    @EventBusSubscriber(modid = modID, value = Dist.CLIENT)
+    public static class ClientEventHandlers {
+
+        @SubscribeEvent
+        public static void register(RegisterEvent event) {
+            event.register(ClientRegistries.MENU_SCREEN, ClientEventHandlers::registerMenuScreen);
+        }
+
+        public static void registerMenuScreen(RegisterEvent.RegisterHelper<MenuScreens.ScreenConstructor<?, ?>> event) {
+            MenuScreens.ScreenConstructor<ContainerInfChest, GuiInfChest> constructor = GuiInfChest::new;
+            event.register(Identifier.parse(TileInfChest.GUI_ID), constructor);
         }
     }
 

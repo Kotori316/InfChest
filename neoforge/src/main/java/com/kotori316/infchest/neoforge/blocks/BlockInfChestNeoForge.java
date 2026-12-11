@@ -24,6 +24,6 @@ public final class BlockInfChestNeoForge extends BlockInfChest {
 
     @Override
     protected void openGui(ServerPlayer player, TileInfChest chest, BlockPos pos) {
-        player.openMenu(chest, pos);
+        player.openMenu(chest);
     }
 }
