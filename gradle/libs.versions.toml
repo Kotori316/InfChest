@@ -3,7 +3,7 @@ plugin_cf = "4.0"
 plugin_publish_all = "2.2.1"
 plugin_vanilla = "0.3.2"
 plugin_forge = "7.0.41"
-plugin_neoforge = "2.0.149"
+plugin_neoforge = "2.0.150"
 fabric_loom = "1.19.7"
 fabric_loader = "0.20.1"
 # Fabric
