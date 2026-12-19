@@ -34,7 +34,7 @@ public final class LangProvider implements DataProvider {
 
     private static final class EnUs extends LanguageProvider {
         public EnUs(PackOutput output) {
-            super(output, InfChest.modID, "en_us");
+            super(output, "en_us");
         }
 
         @Override
@@ -47,7 +47,7 @@ public final class LangProvider implements DataProvider {
 
     private static final class JaJp extends LanguageProvider {
         public JaJp(PackOutput output) {
-            super(output, InfChest.modID, "ja_jp");
+            super(output, "ja_jp");
         }
 
         @Override
@@ -60,7 +60,7 @@ public final class LangProvider implements DataProvider {
 
     private static final class ZhCn extends LanguageProvider {
         public ZhCn(PackOutput output) {
-            super(output, InfChest.modID, "zh_cn");
+            super(output, "zh_cn");
         }
 
         @Override

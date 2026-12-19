@@ -20,10 +20,10 @@ public final class DataProviderEntryPoint {
     public static void gatherClientData(GatherDataEvent.Client event) {
         InfChest.LOGGER.info("Start Client Data provider");
         // Common parts
-        event.createProvider(PackMetadataGenerator::new)
+        event.addProvider(packOutput -> new PackMetadataGenerator(packOutput.withModId(InfChest.modID)))
             .add(PackMetadataSection.CLIENT_TYPE, new PackMetadataSection(Component.literal("Inf Chest"), DetectedVersion.BUILT_IN.packVersion(PackType.CLIENT_RESOURCES).minorRange()));
-        event.createProvider(StateAndModelProvider::new);
-        event.createProvider(LangProvider::new);
+        event.addProvider(packOutput -> new StateAndModelProvider(packOutput.withModId(InfChest.modID)));
+        event.addProvider(packOutput -> new LangProvider(packOutput.withModId(InfChest.modID)));
     }
 
     @SubscribeEvent

@@ -13,7 +13,7 @@ import net.minecraft.resources.Identifier;
 public final class StateAndModelProvider extends ModelProvider {
 
     public StateAndModelProvider(PackOutput output) {
-        super(output, InfChest.modID);
+        super(output);
     }
 
     @Override
