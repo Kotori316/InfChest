@@ -9,7 +9,7 @@ fabric_loader = "0.20.1"
 # Fabric
 fabric_api = "0.170.1+26.4.1"
 # NeoForge
-neo_version = "26.4.1.4-beta"
+neo_version = "26.4.1.5-beta"
 # Forge
 forge_version = "26.4.1-68.0.1"
 # Mod dependencies
